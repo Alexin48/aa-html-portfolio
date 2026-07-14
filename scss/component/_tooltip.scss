@@ -1,0 +1,60 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.tooltip-wrap {
+    position: relative;
+    cursor: pointer;
+}
+
+.tooltip {
+    position: absolute;
+    bottom: -35px;
+    left: 40%;
+    transform: translateX(-50%);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    opacity: 0;
+    visibility: hidden; /* Добавляем для плавности */
+    transition: opacity 0.3s, visibility 0.3s;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    font-weight: 500;
+    z-index: 1000; /* Увеличиваем z-index */
+
+    &.show-tooltip {
+        opacity: 1;
+        visibility: visible; /* Показываем */
+    }
+
+    &:after {
+        content: "";
+        position: absolute;
+        top: -8px; /* Немного выше для белой стрелки */
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 5px;
+        border-style: solid;
+        border-color: transparent transparent $color-text transparent;
+    }
+
+    &--light {
+        background: $color-white;
+        color: $color-text;
+        border: 1px solid $color-white;
+
+        &:after {
+            border-color: transparent transparent $color-white transparent;
+        }
+    }
+
+    &--dark {
+        background: $color-text;
+        color: $color-white;
+        border: 1px solid $color-text;
+
+        &:after {
+            border-color: transparent transparent $color-text transparent;
+        }
+    }
+}

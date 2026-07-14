@@ -1,0 +1,286 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 8% 5%, rgba(108, 59, 255, 0.09), transparent 30%),
+    radial-gradient(circle at 92% 18%, rgba(49, 92, 255, 0.08), transparent 28%),
+    $color-page;
+  color: $color-text;
+  font-family: $font-main;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.is-menu-open {
+  overflow: hidden;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  border: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+::selection {
+  background: rgba(108, 59, 255, 0.22);
+  color: $color-text;
+}
+
+.portfolio-container {
+  @include container;
+}
+
+.portfolio-section {
+  padding-block: $section-space;
+}
+
+.portfolio-section__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: $color-purple;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  &::before {
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+    content: "";
+  }
+}
+
+.portfolio-section__heading {
+  @include section-heading;
+}
+
+.portfolio-section__lead {
+  max-width: 700px;
+  margin: 24px 0 0;
+  color: $color-muted;
+  font-size: clamp(1rem, 1.3vw, 1.14rem);
+}
+
+.portfolio-button {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: 1px solid transparent;
+  border-radius: $radius-pill;
+  cursor: pointer;
+  font-weight: 800;
+  transition:
+    transform $transition-base,
+    box-shadow $transition-base,
+    border-color $transition-base,
+    background-color $transition-base;
+
+  @include media-sm {
+    padding: 12px 18px;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke: $color-white;
+    stroke-width: 2;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &--primary {
+    background: $gradient-accent;
+    color: $color-white;
+    box-shadow: $shadow-accent;
+
+    &:hover {
+      box-shadow: 0 24px 60px rgba(108, 59, 255, 0.34);
+    }
+  }
+
+  &--secondary {
+    border-color: $color-border;
+    background: rgba(255, 255, 255, 0.72);
+    color: $color-text;
+    backdrop-filter: blur(10px);
+
+    &:hover {
+      border-color: rgba(108, 59, 255, 0.44);
+      background: $color-white;
+    }
+  }
+}
+
+.portfolio-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.portfolio-back-to-top {
+  position: fixed;
+  right: clamp(16px, 3vw, 36px);
+  bottom: clamp(16px, 3vw, 36px);
+  z-index: 80;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: $color-dark;
+  color: $color-white;
+  box-shadow: $shadow-md;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition:
+    opacity $transition-base,
+    transform $transition-base,
+    background-color $transition-base;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  &.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  &:hover {
+    background: $color-purple;
+  }
+}
+
+.portfolio-skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 999;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: $color-white;
+  color: $color-text;
+  font-weight: 800;
+  transform: translateY(-150%);
+  transition: transform $transition-fast;
+
+  &:focus {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

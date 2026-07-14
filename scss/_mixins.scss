@@ -1,0 +1,60 @@
+@use "variables" as *;
+
+@mixin container {
+    width: min(100%, #{$container-width});
+    margin-inline: auto;
+    padding-inline: $container-padding;
+}
+
+@mixin section-heading {
+    margin: 0;
+    color: $color-text;
+    font-size: clamp(2rem, 4vw, 4.3rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+}
+
+@mixin dark-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid $color-border-dark;
+    border-radius: $radius-xl;
+    background: $gradient-dark;
+    color: $color-white;
+    box-shadow: 0 24px 60px rgba(7, 19, 38, 0.18);
+}
+
+@mixin focus-ring {
+    outline: 3px solid rgba(108, 59, 255, 0.38);
+    outline-offset: 4px;
+}
+
+@mixin media-xl {
+    @media (max-width: $bp-xl) {
+        @content;
+    }
+}
+
+@mixin media-lg {
+    @media (max-width: $bp-lg) {
+        @content;
+    }
+}
+
+@mixin media-md {
+    @media (max-width: $bp-md) {
+        @content;
+    }
+}
+
+@mixin media-sm {
+    @media (max-width: $bp-sm) {
+        @content;
+    }
+}
+
+@mixin media-xs {
+    @media (max-width: $bp-xs) {
+        @content;
+    }
+}

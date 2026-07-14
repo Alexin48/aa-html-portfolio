@@ -1,0 +1,132 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.portfolio-footer {
+    margin-top: clamp(74px, 9vw, 130px);
+    padding: clamp(46px, 6vw, 78px) 0 26px;
+    border-radius: $radius-xl $radius-xl 0 0;
+    background: $color-dark;
+    color: $color-white;
+
+    &__inner {
+        @include container;
+    }
+
+    &__top {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 38px;
+        padding-bottom: 42px;
+    }
+
+    &__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    &__logo {
+        display: grid;
+        width: 52px;
+        height: 52px;
+        place-items: center;
+        border-radius: 16px;
+        background: $gradient-accent;
+        box-shadow: 0 14px 32px rgba(108, 59, 255, 0.28);
+        font-weight: 900;
+    }
+
+    &__brand-copy {
+        display: grid;
+        line-height: 1.2;
+    }
+
+    &__name {
+        font-weight: 900;
+    }
+
+    &__role {
+        margin-top: 5px;
+        color: rgba(255, 255, 255, 0.52);
+        font-size: 0.76rem;
+    }
+
+    &__contacts,
+    &__socials {
+        display: grid;
+        align-content: start;
+        gap: 12px;
+    }
+
+    &__contacts {
+        justify-self: center;
+    }
+
+    &__socials {
+        justify-self: end;
+    }
+
+    &__link,
+    &__text {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.64);
+        font-size: 0.8rem;
+        transition: color $transition-fast;
+
+        svg {
+            width: 18px;
+            height: 18px;
+            color: #ae99ff;
+        }
+    }
+
+    &__link:hover {
+        color: $color-white;
+    }
+
+    &__bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.42);
+        font-size: 0.72rem;
+    }
+
+    @include media-md {
+        &__top {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        &__socials {
+            grid-column: 1 / -1;
+            justify-self: start;
+            grid-template-columns: repeat(3, auto);
+        }
+    }
+
+    @include media-sm {
+        border-radius: $radius-lg $radius-lg 0 0;
+
+        &__top {
+            grid-template-columns: 1fr;
+        }
+
+        &__contacts,
+        &__socials {
+            grid-column: auto;
+            justify-self: start;
+            grid-template-columns: 1fr;
+        }
+
+        &__bottom {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+}

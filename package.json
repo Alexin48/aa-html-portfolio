@@ -1,0 +1,22 @@
+{
+  "name": "aa-html-portfolio",
+  "version": "1.0.0",
+  "description": "Frontend developer portfolio",
+  "main": "index.js",
+  "scripts": {
+    "sass": "sass scss/style.scss css/style.css",
+    "sass:watch": "sass --watch scss/style.scss css/style.css"
+  },
+  "keywords": [
+    "portfolio",
+    "frontend",
+    "html",
+    "scss",
+    "javascript"
+  ],
+  "author": "Алексей Алексин",
+  "license": "ISC",
+  "devDependencies": {
+    "sass": "^1.101.0"
+  }
+}
