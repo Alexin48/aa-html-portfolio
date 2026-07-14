@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Зависимости
+node_modules/
+
+# Локальные настройки редакторов
+.idea/
+.vscode/
+
+# Временные файлы Sass
+.sass-cache/
+*.css.map
+
+# Переменные окружения
+.env
+.env.local
